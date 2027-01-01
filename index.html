@@ -36,7 +36,7 @@ main{flex:1 1 0!important;height:auto!important;min-height:440px!important}
 <h1>Dựng hình bằng thước và compa</h1>
 <div class="bar" id="tools"></div>
 <div class="bar">
-<select id="demo" aria-label="Bài dựng mẫu"><option value="">Xem bài dựng mẫu…</option><option value="tt">Đường trung trực</option><option value="pg">Tia phân giác</option><option value="deu">Tam giác đều</option><option value="vg1">Đường vuông góc qua điểm ngoài đường thẳng</option><option value="vg2">Đường vuông góc tại điểm trên đường thẳng</option><option value="ss">Đường thẳng song song</option><option value="tgc">Tam giác cân</option><option value="ccc">Tam giác biết ba cạnh</option><option value="lg">Lục giác đều</option><option value="nt">Đường tròn ngoại tiếp tam giác</option><option value="cn">Hình chữ nhật</option><option value="hv">Hình vuông</option><option value="thoi">Hình thoi</option><option value="bh">Hình bình hành</option><option value="hop">Hình hộp chữ nhật</option><option value="lp">Hình lập phương</option><option value="lt">Lăng trụ đứng tam giác</option><option value="goc">Thước đo góc: vẽ góc</option><option value="gcg">Thước đo góc: tam giác góc-cạnh-góc</option><option value="cgc">Thước đo góc: tam giác cạnh-góc-cạnh</option><option value="evg">Êke: đường vuông góc</option><option value="ess">Êke: đường thẳng song song</option><option value="ecn">Êke: hình chữ nhật</option></select>
+<select id="demo" aria-label="Bài dựng mẫu"><option value="">Xem bài dựng mẫu…</option><option value="vdt">Vẽ đoạn thẳng</option><option value="vtia">Vẽ tia AB</option><option value="vox">Vẽ tia Ox</option><option value="vdth">Vẽ đường thẳng</option><option value="goc">Thước đo góc: vẽ góc</option><option value="tt">Đường trung trực</option><option value="pg">Tia phân giác</option><option value="evg">Êke: đường vuông góc</option><option value="vg2">Đường vuông góc tại điểm trên đường thẳng</option><option value="vg1">Đường vuông góc qua điểm ngoài đường thẳng</option><option value="ess">Êke: đường thẳng song song</option><option value="ss">Đường thẳng song song</option><option value="deu">Tam giác đều</option><option value="tgc">Tam giác cân</option><option value="ccc">Tam giác biết ba cạnh</option><option value="cgc">Thước đo góc: tam giác cạnh-góc-cạnh</option><option value="gcg">Thước đo góc: tam giác góc-cạnh-góc</option><option value="trt">Đồng quy: ba đường trung tuyến</option><option value="pgd">Đồng quy: ba đường phân giác</option><option value="dcao">Đồng quy: ba đường cao</option><option value="ttr">Đồng quy: ba đường trung trực</option><option value="nt">Đường tròn ngoại tiếp tam giác</option><option value="noit">Đường tròn nội tiếp tam giác</option><option value="bh">Hình bình hành</option><option value="thoi">Hình thoi</option><option value="ecn">Êke: hình chữ nhật</option><option value="cn">Hình chữ nhật</option><option value="hv">Hình vuông</option><option value="ehv">Hình vuông bằng êke và thước</option><option value="lg">Lục giác đều</option><option value="lp">Hình lập phương</option><option value="hop">Hình hộp chữ nhật</option><option value="lt">Lăng trụ đứng tam giác</option><option value="c3">Hình chóp tam giác</option><option value="c4">Hình chóp tứ giác</option><option value="cc">Hình chóp cụt</option><option value="tru">Hình trụ</option><option value="non">Hình nón</option><option value="nc">Hình nón cụt</option><option value="cau">Hình cầu</option></select>
 <label>Số đo góc <input id="deg" type="number" value="60" min="1" max="180" style="width:70px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--grid);border-radius:6px;padding:6px">°</label>
 <button id="save">Xuất hình (PNG)</button><label><input type="checkbox" id="noaux" onchange="draw()"> Ẩn đường tròn dựng</label>
 <button id="wide" aria-pressed="false">Ẩn các bước dựng</button>
@@ -47,7 +47,7 @@ main{flex:1 1 0!important;height:auto!important;min-height:440px!important}
 <main><canvas id="c"></canvas><aside><b>Các bước dựng</b><ol id="steps"></ol></aside></main>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
-const TOOLS={none:['Chưa chọn công cụ','Hãy chọn một chức năng trên menu rồi bấm vào vùng vẽ.'],drag:['Kéo điểm','Kéo một điểm; các hình liên quan thay đổi theo.'],hide:['Ẩn/hiện đối tượng','Chạm vào đối tượng để ẩn; đối tượng đang ẩn hiện mờ, chạm lại để hiện.'],move:['Di chuyển','Kéo điểm, tên điểm hoặc ghi chú. Kéo vào nét vẽ để dời hình đó, kéo chỗ trống để dời tất cả.'],pt:['Điểm','Chạm để đặt điểm, chạm gần chỗ cắt để lấy giao điểm.'],seg:['Thước thẳng: đoạn','Chọn 2 điểm.'],line:['Thước thẳng: đường','Chọn 2 điểm.'],crad:['Compa nhập bán kính','Chạm vào tâm, rồi nhập bán kính.'],dash:['Nét đứt / nét liền','Chạm vào đoạn thẳng, đường thẳng, đường tròn hoặc đồ thị để đổi kiểu nét.'],segl:['Đoạn thẳng biết số đo','Chạm vào điểm đầu, rồi nhập độ dài.'],goc:['Thước đo góc','Nhập số đo, chọn đỉnh rồi chọn một điểm trên cạnh thứ nhất.'],eke:['Êke','Chọn 2 điểm của đường thẳng, rồi chọn điểm cần kẻ vuông góc đi qua.'],circ:['Compa','Chọn tâm, rồi chọn một điểm trên đường tròn.'],rad:['Compa giữ khẩu độ','Chọn 2 điểm để lấy bán kính, rồi chọn tâm.'],half:['Nửa đường tròn','Chọn 2 đầu đường kính. Chọn trái rồi phải thì nửa đường tròn nằm phía trên.'],mid:['Trung điểm','Chọn 2 đầu đoạn thẳng.'],mark:['Góc: 1 cung','Chọn điểm trên cạnh thứ nhất, đỉnh, rồi điểm trên cạnh thứ hai.'],mark2:['Góc: 2 cung','Chọn điểm trên cạnh, đỉnh, điểm trên cạnh còn lại.'],mark3:['Góc: cung có gạch','Chọn điểm trên cạnh, đỉnh, điểm trên cạnh còn lại.'],eq1:['Đoạn bằng: 1 gạch','Chọn 2 đầu đoạn thẳng.'],eq2:['Đoạn bằng: 2 gạch','Chọn 2 đầu đoạn thẳng.'],eq3:['Đoạn bằng: 3 gạch','Chọn 2 đầu đoạn thẳng.'],bis:['Tia phân giác','Chọn điểm trên cạnh thứ nhất, đỉnh, rồi điểm trên cạnh thứ hai.'],area:['Đo diện tích','Chọn lần lượt các đỉnh của đa giác rồi chạm lại đỉnh đầu. Hoặc chạm vào một đường tròn.'],peri:['Đo chu vi','Chọn lần lượt các đỉnh của đa giác rồi chạm lại đỉnh đầu. Hoặc chạm vào một đường tròn.'],md:['Đo khoảng cách 2 điểm','Chọn 2 điểm cần đo (2 ô lưới = 1 cm, hoặc theo đơn vị hệ trục).'],ma:['Đo góc bất kỳ','Chọn điểm trên cạnh thứ nhất, đỉnh, rồi điểm trên cạnh thứ hai.'],ren:['Đổi tên đỉnh','Chạm vào điểm cần đổi tên.'],txt:['Ghi chú chữ','Chạm vào chỗ cần ghi. Chạm vào ghi chú cũ để sửa, dùng Di chuyển để kéo.'],del:['Xóa','Chạm vào đối tượng cần xóa.']};
+const TOOLS={none:['Chưa chọn công cụ','Hãy chọn một chức năng trên menu rồi bấm vào vùng vẽ.'],drag:['Kéo điểm','Kéo một điểm; các hình liên quan thay đổi theo.'],hide:['Ẩn/hiện đối tượng','Chạm vào đối tượng để ẩn; đối tượng đang ẩn hiện mờ, chạm lại để hiện.'],move:['Di chuyển','Kéo điểm, tên điểm hoặc ghi chú. Kéo vào nét vẽ để dời hình đó, kéo chỗ trống để dời tất cả.'],pt:['Điểm','Chạm để đặt điểm, chạm gần chỗ cắt để lấy giao điểm.'],seg:['Thước thẳng: đoạn','Chọn 2 điểm.'],ray:['Thước thẳng: tia','Chọn điểm gốc rồi chọn một điểm trên tia.'],line:['Thước thẳng: đường','Chọn 2 điểm.'],crad:['Compa nhập bán kính','Chạm vào tâm, rồi nhập bán kính.'],dash:['Nét đứt / nét liền','Chạm vào đoạn thẳng, đường thẳng, đường tròn hoặc đồ thị để đổi kiểu nét.'],segl:['Đoạn thẳng biết số đo','Chạm vào điểm đầu, rồi nhập độ dài.'],goc:['Thước đo góc','Nhập số đo, chọn đỉnh rồi chọn một điểm trên cạnh thứ nhất.'],eke:['Êke','Chọn 2 điểm của đường thẳng, rồi chọn điểm cần kẻ vuông góc đi qua.'],circ:['Compa','Chọn tâm, rồi chọn một điểm trên đường tròn.'],rad:['Compa giữ khẩu độ','Chọn 2 điểm để lấy bán kính, rồi chọn tâm.'],half:['Nửa đường tròn','Chọn 2 đầu đường kính. Chọn trái rồi phải thì nửa đường tròn nằm phía trên.'],mid:['Trung điểm','Chọn 2 đầu đoạn thẳng.'],mark:['Góc: 1 cung','Chọn điểm trên cạnh thứ nhất, đỉnh, rồi điểm trên cạnh thứ hai.'],mark2:['Góc: 2 cung','Chọn điểm trên cạnh, đỉnh, điểm trên cạnh còn lại.'],mark3:['Góc: cung có gạch','Chọn điểm trên cạnh, đỉnh, điểm trên cạnh còn lại.'],eq1:['Đoạn bằng: 1 gạch','Chọn 2 đầu đoạn thẳng.'],eq2:['Đoạn bằng: 2 gạch','Chọn 2 đầu đoạn thẳng.'],eq3:['Đoạn bằng: 3 gạch','Chọn 2 đầu đoạn thẳng.'],bis:['Tia phân giác','Chọn điểm trên cạnh thứ nhất, đỉnh, rồi điểm trên cạnh thứ hai.'],area:['Đo diện tích','Chọn lần lượt các đỉnh của đa giác rồi chạm lại đỉnh đầu. Hoặc chạm vào một đường tròn.'],peri:['Đo chu vi','Chọn lần lượt các đỉnh của đa giác rồi chạm lại đỉnh đầu. Hoặc chạm vào một đường tròn.'],md:['Đo khoảng cách 2 điểm','Chọn 2 điểm cần đo (2 ô lưới = 1 cm, hoặc theo đơn vị hệ trục).'],ma:['Đo góc bất kỳ','Chọn điểm trên cạnh thứ nhất, đỉnh, rồi điểm trên cạnh thứ hai.'],ren:['Đổi tên đỉnh','Chạm vào điểm cần đổi tên.'],txt:['Ghi chú chữ','Chạm vào chỗ cần ghi. Chạm vào ghi chú cũ để sửa, dùng Di chuyển để kéo.'],del:['Xóa','Chạm vào đối tượng cần xóa.']};
 let O=[],hist=[],tool='pt',pick=[],W=0,H=0,anim=null,drag=null,off={x:0,y:0},token=0;
 const P=i=>O[i].pos, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function okArc(o,p){if(!('half' in o))return true;const c=P(o.c),a=P(o.q),x=c.x-a.x,y=c.y-a.y;return x*(p.y-c.y)-y*(p.x-c.x)<=Math.hypot(x,y)*.01}
@@ -62,8 +62,8 @@ function inter0(i,j,k){const A=O[i],B=O[j];if(A.t!='circ'&&B.t=='circ')return in
  const a=P(A.a),b=P(A.b),c=P(B.a),d=P(B.b),rx=b.x-a.x,ry=b.y-a.y,sx=d.x-c.x,sy=d.y-c.y,den=rx*sy-ry*sx;
  if(Math.abs(den)<1e-6)return null;const t=((c.x-a.x)*sy-(c.y-a.y)*sx)/den,u=((c.x-a.x)*ry-(c.y-a.y)*rx)/den;
  return on(A,t)&&on(B,u)?{x:a.x+t*rx,y:a.y+t*ry}:null}
-function on(o,t){return o.t=='line'||(t>-1e-4&&t<1.0001)}
-const dead=o=>o.t=='area'||o.t=='dist'||o.t=='fn'||o.t=='axes'||o.t=='tick'||o.t=='txt'||(o.t=='pt'?!o.pos:(o.t=='circ'?[o.c,o.p,o.q]:o.t=='ang'?[o.a,o.v,o.b]:[o.a,o.b]).some(i=>!P(i)));
+function on(o,t){return o.t=='line'?!o.ray||t>-1e-4:t>-1e-4&&t<1.0001}
+const dead=o=>o.t=='arc'||o.t=='area'||o.t=='dist'||o.t=='fn'||o.t=='axes'||o.t=='tick'||o.t=='txt'||(o.t=='pt'?!o.pos:(o.t=='circ'?[o.c,o.p,o.q]:o.t=='ang'?[o.a,o.v,o.b]:[o.a,o.b]).some(i=>!P(i)));
 const noteAt=m=>O.findIndex(o=>o.t=='txt'&&m.x>o.x-6&&m.x<o.x+o.s.length*8+10&&Math.abs(m.y-o.y)<13);
 function note(m){const i=noteAt(m),box=document.createElement('div'),card=document.createElement('div'),inp=document.createElement('input'),ok=document.createElement('button'),no=document.createElement('button');
  box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:5;padding:12px';card.style.cssText='background:var(--paper);padding:14px;border-radius:8px;display:flex;gap:6px;width:min(460px,100%)';
@@ -102,7 +102,7 @@ function areaOf(o){const ax=axes()&&!axes().hide,u=ax?unit():50;let v,c;
  else{const k=O[o.ci];if(dead(k))return null;const r=dist(P(k.p),P(k.q));c=P(k.c);v=Math.PI*r*r/('half' in k?2:1)}
  if(o.per){let L=0;if(o.pts){const q=o.pts.map(P);q.forEach((a,i)=>L+=dist(a,q[(i+1)%q.length]))}else{const k=O[o.ci],r=dist(P(k.p),P(k.q));L='half' in k?(Math.PI+2)*r:2*Math.PI*r}return{c:{x:c.x,y:c.y+22},o:c,text:'C = '+num(L/u)+(ax?' đv':' cm')}}
  return{c,o:c,text:'S = '+num(v/u/u)+(ax?' đvdt':' cm²')}}
-function nameOf(o){if(o.t=='area'){const a=areaOf(o);return(o.per?'Đo chu vi ':'Đo diện tích ')+(o.pts?o.pts.map(i=>O[i].name).join(''):'hình tròn')+(a?': '+a.text:'')}if(o.t=='dist')return`Đo ${O[o.a].name}${O[o.b].name} = ${measure(o)}`;if(o.t=='axes')return'Vẽ hệ trục tọa độ Oxy';if(o.t=='fn')return'Vẽ đồ thị y = '+o.s.replace(/&/g,'&amp;').replace(/</g,'&lt;');if(o.xy)return`Đánh dấu điểm ${o.name}(${num(o.xy[0])}; ${num(o.xy[1])})`;if(o.t=='tick')return`Đánh dấu đoạn ${O[o.a].name}${O[o.b].name} (${o.n} gạch)`;if(o.t=='txt')return'Ghi chú: '+o.s.replace(/&/g,'&amp;').replace(/</g,'&lt;');const n=i=>O[i].name;
+function nameOf(o){if(o.note)return o.note;if(o.t=='seg'&&(!O[o.a].name||!O[o.b].name))return'Kẻ đoạn thẳng';if(o.t=='area'){const a=areaOf(o);return(o.per?'Đo chu vi ':'Đo diện tích ')+(o.pts?o.pts.map(i=>O[i].name).join(''):'hình tròn')+(a?': '+a.text:'')}if(o.t=='dist')return`Đo ${O[o.a].name}${O[o.b].name} = ${measure(o)}`;if(o.t=='axes')return'Vẽ hệ trục tọa độ Oxy';if(o.t=='fn')return'Vẽ đồ thị y = '+o.s.replace(/&/g,'&amp;').replace(/</g,'&lt;');if(o.xy)return`Đánh dấu điểm ${o.name}(${num(o.xy[0])}; ${num(o.xy[1])})`;if(o.t=='tick')return`Đánh dấu đoạn ${O[o.a].name}${O[o.b].name} (${o.n} gạch)`;if(o.t=='txt')return'Ghi chú: '+o.s.replace(/&/g,'&amp;').replace(/</g,'&lt;');const n=i=>O[i].name;
  if(o.t=='ang')return`Đánh dấu góc ${n(o.a)}${n(o.v)}${n(o.b)}`;
  if('half' in o)return`Vẽ nửa đường tròn đường kính ${n(o.q)}${n(o.half)}`;
  if(o.bis)return`Lấy điểm ${o.name} trên tia phân giác của góc ${n(o.bis[0])}${n(o.bis[1])}${n(o.bis[2])}`;
@@ -112,6 +112,7 @@ function nameOf(o){if(o.t=='area'){const a=areaOf(o);return(o.per?'Đo chu vi ':
  if(o.rot)return`Đo góc ${n(o.rot[1])}${n(o.rot[0])}${o.name} = ${Math.abs(o.rot[2])}°, đánh dấu ${o.name}`;
  if(o.eke)return`Đặt êke vuông góc với ${n(o.eke[1])}${n(o.eke[2])}, lấy điểm ${o.name}`;
  if(o.t=='seg')return`Dùng thước nối đoạn ${n(o.a)}${n(o.b)}`;
+ if(o.ray)return`Dùng thước vẽ tia ${n(o.a)}${n(o.b)||'x'}`;
  if(o.t=='line')return`Dùng thước kẻ đường thẳng ${n(o.a)}${n(o.b)}`;
  if(o.t=='circ')return`Vẽ đường tròn tâm ${n(o.c)}, bán kính ${n(o.p)}${n(o.q)}`;
  if(o.of)return`Lấy giao điểm ${o.name}`;
@@ -129,8 +130,8 @@ function protractor(v,base,deg,q){const s=deg<0?-1:1,R=105,at=(t,r)=>[r*Math.cos
  g.fillStyle='rgba(90,170,220,.28)';g.strokeStyle=css('--blue');g.lineWidth=1;g.beginPath();g.arc(0,0,R,0,Math.PI,s>0);g.closePath();g.fill();g.stroke();
  g.beginPath();for(let t=0;t<=180;t+=5){g.moveTo(...at(t,R));g.lineTo(...at(t,R-(t%10?5:10)))}g.stroke();g.fillStyle=css('--ink');g.font='10px sans-serif';g.textAlign='center';
  for(let t=30;t<180;t+=30)g.fillText(t,...at(t,R-20));const d=Math.abs(deg)*Math.min(1,q*1.5);g.strokeStyle='#d0402f';g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(...at(d,R+12));g.stroke();g.font='600 14px sans-serif';g.fillStyle='#d0402f';g.fillText(Math.round(d)+'°',...at(d,R+28));g.restore()}
-function setsquare(h,t){g.save();g.setLineDash([]);g.translate(h.x,h.y);g.rotate(Math.atan2(t.y-h.y,t.x-h.x));g.fillStyle='rgba(120,200,140,.35)';g.strokeStyle='#2f8a52';g.lineWidth=1.5;g.beginPath();g.moveTo(0,0);g.lineTo(170,0);g.lineTo(0,100);g.closePath();g.fill();g.stroke();g.strokeRect(0,0,12,12);g.restore()}
-function gap(q,s){if(s.t=='circ')return Math.abs(dist(q,P(s.c))-dist(P(s.p),P(s.q)));const a=P(s.a),b=P(s.b),dx=b.x-a.x,dy=b.y-a.y;let t=((q.x-a.x)*dx+(q.y-a.y)*dy)/(dx*dx+dy*dy||1);if(s.t=='seg')t=Math.max(0,Math.min(1,t));return dist(q,{x:a.x+t*dx,y:a.y+t*dy})}
+function setsquare(h,t){g.save();g.setLineDash([]);g.translate(h.x,h.y);g.rotate(Math.atan2(t.y-h.y,t.x-h.x));g.fillStyle='rgba(120,200,140,.35)';g.strokeStyle='#2f8a52';g.lineWidth=1.5;const L=Math.max(240,dist(h,t)+80);g.beginPath();g.moveTo(0,0);g.lineTo(L,0);g.lineTo(0,Math.max(110,L*.45));g.closePath();g.fill();g.stroke();g.strokeRect(0,0,12,12);g.restore()}
+function gap(q,s){if(s.t=='circ')return Math.abs(dist(q,P(s.c))-dist(P(s.p),P(s.q)));const a=P(s.a),b=P(s.b),dx=b.x-a.x,dy=b.y-a.y;let t=((q.x-a.x)*dx+(q.y-a.y)*dy)/(dx*dx+dy*dy||1);if(s.t=='seg')t=Math.max(0,Math.min(1,t));if(s.ray)t=Math.max(0,t);return dist(q,{x:a.x+t*dx,y:a.y+t*dy})}
 function xyLabel(o,used){const p=o.pos,u=unit(),fs=+$('fs').value||14,text=`${o.name}(${num(o.xy[0])}; ${num(o.xy[1])})`,w=(g.measureText(text)||{}).width||text.length*fs*.55,fns=O.filter(v=>v.t=='fn').map(v=>parse(v.s));let best=null;
  for(const d of[6,16,30,46])for(let k=0;k<16;k++){const t=k*Math.PI/8,q={x:p.x+Math.cos(t)*(w/2+d),y:p.y+Math.sin(t)*(fs/2+d)},pts=[];for(let i=0;i<=8;i++)for(const j of[-.5,0,.5])pts.push({x:q.x-w/2+w*i/8,y:q.y+fs*j});let sc=-d*.1;
   for(const m of pts){for(const f of fns){const hy=-f(m.x/u)*u,sl=f((m.x+1)/u)*u-f(m.x/u)*u;if(Math.abs(m.y-hy)/Math.hypot(1,sl)<5)sc-=10}
@@ -151,27 +152,32 @@ function draw(){const ink=css('--ink'),brass=css('--brass'),blue=css('--blue'),d
   g.closePath();if(!o.per)g.fill();g.fillStyle='#0a7fc2';g.font='600 16px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(a.text,a.c.x,a.c.y);g.restore()});
  O.forEach((o,i)=>{if(o.t=='pt'||dead(o)||(o.t=='circ'&&!o.keep&&$('noaux').checked)||!shown(o))return;g.globalAlpha=o.hid?.25:1;let f=1;g.setLineDash(o.dash?[7,6]:[]);
   if(anim&&anim.i==i){f=Math.min(1,(performance.now()-anim.s)/2600);moving=f<1}
-  if(o.t=='ang'){const V=P(o.v),s=Math.atan2(P(o.a).y-V.y,P(o.a).x-V.x);let d=Math.atan2(P(o.b).y-V.y,P(o.b).x-V.x)-s;d=Math.atan2(Math.sin(d),Math.cos(d));const deg=Math.round(Math.abs(d)*180/Math.PI),at=(t,r)=>({x:V.x+r*Math.cos(t),y:V.y+r*Math.sin(t)});
+  if(o.t=='ang'){if(o.wait!==undefined&&anim&&anim.i==o.wait&&performance.now()-anim.s<2550)return;const V=P(o.v),s=Math.atan2(P(o.a).y-V.y,P(o.a).x-V.x);let d=Math.atan2(P(o.b).y-V.y,P(o.b).x-V.x)-s;d=Math.atan2(Math.sin(d),Math.cos(d));const deg=Math.round(Math.abs(d)*180/Math.PI),at=(t,r)=>({x:V.x+r*Math.cos(t),y:V.y+r*Math.sin(t)});
    g.strokeStyle=g.fillStyle='#d0402f';g.lineWidth=1.6;g.beginPath();
    if(deg==90){const u=at(s,16),w=at(s+d,16);g.moveTo(u.x,u.y);g.lineTo(u.x+w.x-V.x,u.y+w.y-V.y);g.lineTo(w.x,w.y)}else{g.arc(V.x,V.y,22,s,s+d*f,d<0);if(o.s==2){const u=at(s,28);g.moveTo(u.x,u.y);g.arc(V.x,V.y,28,s,s+d*f,d<0)}if(o.s==3){const u=at(s+d/2,16),w=at(s+d/2,29);g.moveTo(u.x,u.y);g.lineTo(w.x,w.y)}}
    g.stroke();if((deg!=90&&!noDeg)||o.meas){const q=at(s+d/2,o.meas?46:40);g.font='12px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText((o.meas?num(Math.round(Math.abs(d)*1800/Math.PI)/10):deg)+'°',q.x,q.y)}return}
   if(o.t=='circ'){const c=P(o.c),r=dist(P(o.p),P(o.q)),th=Math.atan2(P(o.q).y-P(o.p).y,P(o.q).x-P(o.p).x),e=th+f*(('half' in o)?1:2)*Math.PI;
-   g.strokeStyle=ST.lc||blue;g.lineWidth=1.4*ST.lw/2;g.beginPath();g.arc(c.x,c.y,r,th,e);g.stroke();
+   g.strokeStyle=o.red&&f>=1?'#b3121b':ST.lc||(o.solid?ink:blue);g.lineWidth=(o.red&&f>=1?3.2:1.4)*ST.lw/2;g.beginPath();g.arc(c.x,c.y,r,th,e);g.stroke();
    if(f<1){const t={x:c.x+r*Math.cos(e),y:c.y+r*Math.sin(e)},h={x:(c.x+t.x)/2+Math.sin(e)*70,y:(c.y+t.y)/2-Math.cos(e)*70};
     path(h,c,4,brass);path(h,t,4,brass);pencil(t,Math.atan2(h.y-t.y,h.x-t.x));g.fillStyle=brass;g.beginPath();g.arc(h.x,h.y,7,0,7);g.fill()}}
   else{let a=P(o.a),b=P(o.b);
-   if(f<1){const d=dist(a,b)||1,x=o.t=='line'?40/d:0,v={x:(b.x-a.x)*x,y:(b.y-a.y)*x},s={x:a.x-v.x,y:a.y-v.y},z={x:b.x+v.x,y:b.y+v.y},q=Math.max(0,(f-.25)/.75),e={x:s.x+(z.x-s.x)*q,y:s.y+(z.y-s.y)*q};
+   if(f<1){const d=dist(a,b)||1,x=o.t=='line'&&!o.stop?40/d:0,v={x:(b.x-a.x)*x,y:(b.y-a.y)*x},s=o.ray?a:{x:a.x-v.x,y:a.y-v.y},z={x:b.x+v.x,y:b.y+v.y},q=Math.max(0,(f-.25)/.75),e={x:s.x+(z.x-s.x)*q,y:s.y+(z.y-s.y)*q};
     if(o.goc&&f<.55){protractor(a,Math.atan2(P(o.goc[1]).y-a.y,P(o.goc[1]).x-a.x),o.goc[2],f/.55);return}
     if(o.sq)setsquare(a,b);else ruler(s,z,Math.min(1,f*5));path(s,e,ST.lw,ST.lc||ink);if(q)pencil(e,-1.05);return}
-   if(o.t=='line'){const d=dist(a,b)||1,k=(W+H)/d,dx=(b.x-a.x)*k,dy=(b.y-a.y)*k;[a,b]=[{x:a.x-dx,y:a.y-dy},{x:b.x+dx,y:b.y+dy}]}
+   if(o.t=='line'&&!o.stop){const d=dist(a,b)||1,k=(W+H)/d,dx=(b.x-a.x)*k,dy=(b.y-a.y)*k;[a,b]=[o.ray?a:{x:a.x-dx,y:a.y-dy},{x:b.x+dx,y:b.y+dy}]}
    path(a,b,ST.lw,ST.lc||ink)}});g.setLineDash([]);g.globalAlpha=1;
  g.font=`600 ${+$('fs').value||14}px "Be Vietnam Pro",sans-serif`;const used=[];g.textAlign='center';g.textBaseline='middle';
- O.forEach((o,i)=>{if(o.t!='pt'||!o.pos||!shown(o))return;g.globalAlpha=o.hid?.25:1;const{x,y}=o.pos;if(o.mid){const A=P(o.on[0]),B=P(o.on[1]),d=dist(A,B)||1,nx=-(B.y-A.y)/d*6,ny=(B.x-A.x)/d*6;for(const t of[.25,.75]){const m={x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t};path({x:m.x-nx,y:m.y-ny},{x:m.x+nx,y:m.y+ny},2,'#d0402f')}}g.fillStyle=pick.includes(i)?brass:(ST.pc||(o.of||o.on?blue:ink));
+ O.forEach((o,i)=>{if(o.t!='pt'||!o.pos||!shown(o))return;g.globalAlpha=o.hid?.25:1;const{x,y}=o.pos;if(o.mid&&!o.nt){const A=P(o.on[0]),B=P(o.on[1]),d=dist(A,B)||1,nx=-(B.y-A.y)/d*6,ny=(B.x-A.x)/d*6;for(const t of[.25,.75]){const m={x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t};path({x:m.x-nx,y:m.y-ny},{x:m.x+nx,y:m.y+ny},2,'#d0402f')}}g.fillStyle=pick.includes(i)?brass:(ST.pc||(o.of||o.on?blue:ink));
   g.beginPath();g.arc(x,y,pick.includes(i)?ST.pr+2.5:ST.pr,0,7);g.fill();const q=o.lab?{x:x+o.lab.x,y:y+o.lab.y}:label(o,used);o.lp=q;g.fillText(o.xy?`${o.name}(${num(o.xy[0])}; ${num(o.xy[1])})`:o.name,q.x,q.y);g.globalAlpha=1});
+ O.forEach((o,i)=>{if(o.t!='arc'||!shown(o)||!P(o.c))return;let f=1;if(anim&&anim.i==i){f=Math.min(1,(performance.now()-anim.s)/2600);if(f<1)moving=true}
+  const c=P(o.c),e=o.a0+(o.a1-o.a0)*f;g.strokeStyle=ST.lc||ink;g.lineWidth=ST.lw;g.setLineDash(o.dash?[7,6]:[]);g.beginPath();g.ellipse(c.x,c.y,o.rx,o.ry,0,o.a0,e);g.stroke();g.setLineDash([]);if(f<1)pencil({x:c.x+o.rx*Math.cos(e),y:c.y+o.ry*Math.sin(e)},-1.05)});
  O.forEach(o=>{if(!shown(o)||o.t!='dist'||!P(o.a)||!P(o.b))return;g.globalAlpha=o.hid?.25:1;const A=P(o.a),B=P(o.b),L=dist(A,B)||1,x=(A.x+B.x)/2,y=(A.y+B.y)/2;let an=Math.atan2(B.y-A.y,B.x-A.x);if(an>Math.PI/2)an-=Math.PI;if(an<-Math.PI/2)an+=Math.PI;g.globalAlpha=1;
   if(!o.plain){g.setLineDash([5,4]);path(A,B,1.2,'#0a7fc2')}g.setLineDash([]);g.save();g.translate(x,y);g.rotate(an);g.fillStyle='#0a7fc2';g.font='600 15px sans-serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(measure(o),0,-5);g.restore()});
  O.forEach(o=>{if(!shown(o)||o.t!='tick'||!P(o.a)||!P(o.b))return;g.globalAlpha=o.hid?.25:1;const A=P(o.a),B=P(o.b),L=dist(A,B)||1,ux=(B.x-A.x)/L,uy=(B.y-A.y)/L;for(let i=0;i<o.n;i++){const k=L/2+(i-(o.n-1)/2)*6,x=A.x+ux*k,y=A.y+uy*k;path({x:x+uy*7,y:y-ux*7},{x:x-uy*7,y:y+ux*7},2,'#d0402f')}});g.globalAlpha=1;
  O.forEach(o=>{if(!shown(o)||o.t!='txt')return;g.globalAlpha=o.hid?.25:1;g.font='15px "Be Vietnam Pro",sans-serif';g.textAlign='left';g.textBaseline='middle';g.fillStyle=css('--ink');g.fillText(o.s,o.x,o.y)});g.globalAlpha=1;
+ if(MEAS&&!EX){const f=(performance.now()-MEAS.s)/2800;if(f>=1)MEAS=null;else{moving=true;const{p,q,eke,text}=MEAS,L=dist(p,q),ux=(q.x-p.x)/L,uy=(q.y-p.y)/L,k=Math.min(1,f/.65),m={x:p.x+ux*L*k,y:p.y+uy*L*k};
+  if(eke)setsquare(p,q);ruler(p,q,1);g.save();g.setLineDash([]);g.fillStyle='#6b4a12';g.font='11px sans-serif';g.textAlign='center';g.textBaseline='middle';for(let i=0;i*50<=L+20;i++)g.fillText(i,p.x+ux*i*50-uy*24,p.y+uy*i*50+ux*24);
+  path(p,m,3.5,'#d0402f');g.fillStyle='#d0402f';g.beginPath();g.arc(m.x,m.y,5,0,7);g.fill();g.font='600 16px sans-serif';g.fillText(k<1?num(L*k/50)+' cm':text,m.x+uy*30+(Math.abs(uy)>.7?30:0),m.y-ux*30-(Math.abs(ux)>.7?6:0));g.restore()}}
  if(moving)requestAnimationFrame(draw)}
 const at=e=>{const r=cv.getBoundingClientRect();const sh=viewShift();return{x:e.clientX-r.left-W/2-sh.x,y:e.clientY-r.top-H/2-sh.y}};
 const nearPt=m=>O.findIndex(o=>o.t=='pt'&&o.pos&&shown(o)&&dist(o.pos,m)<14);
@@ -184,9 +190,9 @@ function hit(m){const u=unit(),fi=O.findIndex(o=>o.t=='fn'&&Math.abs(-parse(o.s)
   if(o.t=='ang'){const d=dist(m,P(o.v));return d>8&&d<36}
   if(o.t=='circ')return okArc(o,m)&&Math.abs(dist(m,P(o.c))-dist(P(o.p),P(o.q)))<9;
   const a=P(o.a),b=P(o.b),dx=b.x-a.x,dy=b.y-a.y;let t=((m.x-a.x)*dx+(m.y-a.y)*dy)/(dx*dx+dy*dy||1);
-  if(o.t=='seg')t=Math.max(0,Math.min(1,t));return dist(m,{x:a.x+t*dx,y:a.y+t*dy})<9})}
+  if(o.t=='seg')t=Math.max(0,Math.min(1,t));if(o.ray)t=Math.max(0,t);return dist(m,{x:a.x+t*dx,y:a.y+t*dy})<9})}
 function remove(x){const gone=new Set([x]);
- O.forEach((o,i)=>{const dep=o.t=='area'?o.pts||[o.ci]:o.t=='pt'?(o.of?o.of.slice(0,2):o.on?o.on.slice(0,2):o.rot?o.rot.slice(0,2):o.eke||o.bis||(o.sl?[o.sl[0]]:[])):o.t=='circ'?[o.c,o.p,o.q]:o.t=='ang'?[o.a,o.v,o.b]:[o.a,o.b];if(dep.some(d=>gone.has(d)))gone.add(i)});
+ O.forEach((o,i)=>{const dep=o.t=='arc'?[o.c]:o.t=='area'?o.pts||[o.ci]:o.t=='pt'?(o.of?o.of.slice(0,2):o.on?o.on.slice(0,2):o.rot?o.rot.slice(0,2):o.eke||o.bis||(o.sl?[o.sl[0]]:[])):o.t=='circ'?[o.c,o.p,o.q]:o.t=='ang'?[o.a,o.v,o.b]:[o.a,o.b];if(dep.some(d=>gone.has(d)))gone.add(i)});
  const map={};let n=0;O.forEach((_,i)=>{if(!gone.has(i))map[i]=n++});
  O=O.filter((_,i)=>!gone.has(i));
  O.forEach(o=>{for(const k of['a','b','c','p','q','v','half'])if(k in o)o[k]=map[o[k]];for(const k of['of','on'])if(o[k])o[k]=[map[o[k][0]],map[o[k][1]],o[k][2]];if(o.rot)o.rot=[map[o.rot[0]],map[o.rot[1]],o.rot[2],o.rot[3]];if(o.eke)o.eke=o.eke.map(i=>map[i]);if(o.pts)o.pts=o.pts.map(i=>map[i]);if('ci' in o)o.ci=map[o.ci];if(o.sl)o.sl=[map[o.sl[0]],o.sl[1],o.sl[2]];if(o.bis)o.bis=o.bis.map(i=>map[i])})}
@@ -197,7 +203,7 @@ function rename(i){const old=O[i].name,box=document.createElement('div'),card=do
  no.onclick=()=>box.remove();inp.onkeydown=e=>{if(e.key=='Enter')ok.onclick();if(e.key=='Escape')box.remove()};
  card.append(inp,ok,no);box.append(card);document.body.append(box);if(inp.select)inp.select()}
 const isFree=o=>o.t=='txt'||(o.t=='pt'&&!o.of&&!o.on&&!o.rot&&!o.eke&&!o.bis&&!o.xy&&!o.sl);
-const deps=o=>o.t=='area'?o.pts||[o.ci]:o.t=='pt'?(o.of?o.of.slice(0,2):o.on?o.on.slice(0,2):o.rot?o.rot.slice(0,2):o.eke||o.bis||(o.sl?[o.sl[0]]:[])):o.t=='circ'?[o.c,o.p,o.q]:o.t=='ang'?[o.a,o.v,o.b]:o.t=='txt'?[]:[o.a,o.b];
+const deps=o=>o.t=='arc'?[o.c]:o.t=='area'?o.pts||[o.ci]:o.t=='pt'?(o.of?o.of.slice(0,2):o.on?o.on.slice(0,2):o.rot?o.rot.slice(0,2):o.eke||o.bis||(o.sl?[o.sl[0]]:[])):o.t=='circ'?[o.c,o.p,o.q]:o.t=='ang'?[o.a,o.v,o.b]:o.t=='txt'?[]:[o.a,o.b];
 function group(i){const s=new Set([i]);let more=true;while(more){more=false;O.forEach((o,x)=>{const d=deps(o);if(s.has(x)){d.forEach(y=>{if(!s.has(y)){s.add(y);more=true}})}else if(d.some(y=>s.has(y))){s.add(x);more=true}})}return[...s]}
 function startDrag(m){const l=O.findIndex(o=>o.t=='pt'&&o.pos&&o.lp&&dist(m,o.lp)<12&&dist(m,o.lp)<dist(m,o.pos));
  if(l>=0){const o=O[l];o.lab=o.lab||{x:o.lp.x-o.pos.x,y:o.lp.y-o.pos.y};return{lab:l,last:m}}
@@ -217,7 +223,7 @@ cv.onpointerdown=e=>{if(tool=='none')return;token++;const m=at(e);
  if(!pick.length)save();const i=getPt(m);if(tool=='pt')return;
  if(tool!='rad'&&!(tool=='eke'&&pick.length==2)&&pick.includes(i))return;pick.push(i);
  if(pick.length==(tool=='rad'||tool=='eke'||tool=='ma'||tool=='bis'||tool.startsWith('mark')?3:2)){const[a,b,c]=pick;pick=[];
-  if(tool=='mid'){if(a!=b)addPt({on:[a,b,.5],mid:1})}else if(tool=='half'){if(a!=b){const m=addPt({on:[a,b,.5]});add({t:'circ',c:m,p:m,q:a,half:b,keep:1})}}else if(tool=='md'){if(a!=b){add({t:'dist',a,b});$('hint').textContent=nameOf(O[O.length-1])}}else if(tool=='ma')add({t:'ang',a,v:b,b:c,s:1,meas:1});else if(tool=='bis'){if(a!=b&&c!=b){const p=addPt({bis:[a,b,c]});O.push({t:'ang',a,v:b,b:p,s:3},{t:'ang',a:p,v:b,b:c,s:3});add({t:'seg',a:b,b:p})}}else if(tool.startsWith('mark'))add({t:'ang',a,v:b,b:c,s:+tool[4]||1});else if(tool.startsWith('eq')){if(a!=b)add({t:'tick',a,b,n:+tool[2]})}else if(tool=='goc'){const d=Math.max(1,Math.min(180,+$('deg').value||60));angleRay(a,b,d,150)}else if(tool=='eke'){if(a!=b)ekeDraw(c,a,b,120)}else if(tool=='circ')add({t:'circ',c:a,p:a,q:b});else if(tool=='rad'){if(a!=b)add({t:'circ',c,p:a,q:b})}else add({t:tool,a,b})}
+  if(tool=='mid'){if(a!=b)addPt({on:[a,b,.5],mid:1})}else if(tool=='half'){if(a!=b){const m=addPt({on:[a,b,.5]});add({t:'circ',c:m,p:m,q:a,half:b,keep:1})}}else if(tool=='md'){if(a!=b){add({t:'dist',a,b});$('hint').textContent=nameOf(O[O.length-1])}}else if(tool=='ma')add({t:'ang',a,v:b,b:c,s:1,meas:1});else if(tool=='bis'){if(a!=b&&c!=b){const p=addPt({bis:[a,b,c]});O.push({t:'ang',a,v:b,b:p,s:3},{t:'ang',a:p,v:b,b:c,s:3});add({t:'seg',a:b,b:p})}}else if(tool.startsWith('mark'))add({t:'ang',a,v:b,b:c,s:+tool[4]||1});else if(tool.startsWith('eq')){if(a!=b)add({t:'tick',a,b,n:+tool[2]})}else if(tool=='goc'){const d=Math.max(1,Math.min(180,+$('deg').value||60));angleRay(a,b,d,150)}else if(tool=='eke'){if(a!=b)ekeDraw(c,a,b,120)}else if(tool=='circ')add({t:'circ',c:a,p:a,q:b});else if(tool=='rad'){if(a!=b)add({t:'circ',c,p:a,q:b})}else if(tool=='ray')add({t:'line',a,b,ray:1});else add({t:tool,a,b})}
  draw()};
 cv.onpointermove=e=>{if(!drag)return;const m=at(e),dx=m.x-drag.last.x,dy=m.y-drag.last.y;drag.last=m;
  if('pt' in drag){const o=O[drag.pt];if(o.xy){const u=unit();o.xy=[Math.round(m.x/u*2)/2,Math.round(-m.y/u*2)/2]}else if(o.on){const A=P(o.on[0]),B=P(o.on[1]),vx=B.x-A.x,vy=B.y-A.y;o.on=[o.on[0],o.on[1],((m.x-A.x)*vx+(m.y-A.y)*vy)/(vx*vx+vy*vy||1)]}else{o.x=m.x;o.y=m.y}solve();refresh();return}
@@ -228,7 +234,8 @@ function setTool(k){cv.style.cursor=k=='none'?'default':k=='move'||k=='drag'?'mo
 const mk=document.createElement('select');mk.innerHTML='<option value="">Đánh dấu góc, đoạn…</option>';let noDeg=false;const hd=document.createElement('option');mk.onchange=()=>{token++;if(mk.value=='hd'){noDeg=!noDeg;hd.textContent=noDeg?'Hiện số đo góc':'Ẩn số đo góc';setTool(tool)}else if(mk.value)setTool(mk.value)};
 for(const k in TOOLS){if(/^(mark|eq)/.test(k)){if(k=='mark')$('tools').append(mk);mk.innerHTML+=`<option value="${k}">${TOOLS[k][0]}</option>`;continue}const b=document.createElement('button');b.textContent=TOOLS[k][0];b.dataset.k=k;b.onclick=()=>{token++;setTool(k)};$('tools').append(b)}
 hd.value='hd';hd.textContent='Ẩn số đo góc';mk.append(hd);
-function reset(){$('noaux').checked=false;O=[];pick=[];anim=null;refresh()}
+let MEAS=null;
+function reset(){MEAS=null;$('noaux').checked=false;O=[];pick=[];anim=null;refresh()}
 $('clear').onclick=()=>{token++;save();reset()};
 $('undo').onclick=()=>{token++;if(hist.length){O=JSON.parse(hist.pop());pick=[];anim=null;solve();refresh()}};
 async function demo(name){const me=++token;save();reset();setTool('none');
@@ -248,10 +255,12 @@ async function demo(name){const me=++token;save();reset();setTool('none');
    const c2=circ(b,a);await say('Vẽ đường tròn tâm B, bán kính BA.');
    const c=X(c1,c2,1);
    if(name=='deu'){seg(a,c);await say('Lấy giao điểm C, nối AC.');seg(b,c);await say('Nối BC. Tam giác ABC đều vì AB = AC = BC.')}
-   else{const d=X(c1,c2,0);const l=add({t:'line',a:c,b:d});await say('Kẻ đường thẳng CD qua hai giao điểm.');X(0+2,l,0);await say('CD là đường trung trực của AB, E là trung điểm AB.')}}
+   else{const d=X(c1,c2,0);const l=add({t:'line',a:c,b:d});await say('Kẻ đường thẳng CD qua hai giao điểm.');right(a,X(0+2,l,0),c);await say('CD là đường trung trực của AB, E là trung điểm AB.')}}
  }catch(e){}}
 function angleRay(v,b,deg,len){const p=addPt({rot:[v,b,deg,len]});add({t:'seg',a:v,b:p,goc:[v,b,deg]});return p}
-function ekeDraw(c,a,b,len){const p=addPt({eke:[c,a,b],len}),A=P(a),B=P(b),C=P(c),onL=Math.abs((B.x-A.x)*(C.y-A.y)-(B.y-A.y)*(C.x-A.x))/(dist(A,B)||1)<=8;add({t:'seg',a:onL?c:p,b:onL?p:c,sq:1});return p}
+function ekeDraw(c,a,b,len){const p=addPt({eke:[c,a,b],len}),A=P(a),B=P(b),C=P(c),onL=Math.abs((B.x-A.x)*(C.y-A.y)-(B.y-A.y)*(C.x-A.x))/(dist(A,B)||1)<=8;const v=onL?c:p;O.push({t:'ang',a:dist(A,P(v))>dist(B,P(v))?a:b,v,b:onL?p:c,s:1,wait:O.length+1});add({t:'seg',a:onL?c:p,b:onL?p:c,sq:1});return p}
+function midT(b,c,n){const m=addPt({on:[b,c,.5],mid:1,nt:1});O.push({t:'tick',a:b,b:m,n},{t:'tick',a:m,b:c,n});refresh();return m}
+function right(a,v,b){O.push({t:'ang',a,v,b,s:1});refresh()}
 async function more(name,F,X,circ,seg,say){
  const S=Math.min(1,Math.min(W,H)/420);
  if(name=='goc'){const o=F(-80,70),a=F(110,70);seg(o,a);await say('Vẽ cạnh AB. Đặt tâm thước đo góc trùng đỉnh A.');angleRay(o,a,+$('deg').value||60,170*S);await say('Đánh dấu số đo rồi dùng thước thẳng kẻ cạnh AC.');return true}
@@ -260,14 +269,22 @@ async function more(name,F,X,circ,seg,say){
   else{const c=angleRay(a,b,50,180*S);await say('Vẽ góc A bằng 50°, lấy độ dài cạnh AC.');seg(b,c);await say('Nối BC, được tam giác ABC.')}return true}
  if(name=='evg'||name=='ess'){const a=F(-160,70),b=F(160,70);add({t:'line',a,b});const c=F(-20,-60);await say('Cho đường thẳng AB và điểm C.');const h=ekeDraw(c,a,b,0);await say('Áp một cạnh góc vuông của êke vào AB, kẻ qua C.');
   if(name=='ess'){ekeDraw(c,h,c,130*S);await say('Đặt êke tại C, kẻ vuông góc với CD. Đường này song song với AB.')}return true}
- if(name=='ecn'){const a=F(-100,80),b=F(100,80);seg(a,b);await say('Vẽ cạnh AB.');const d=ekeDraw(a,a,b,130*S);await say('Dùng êke kẻ cạnh vuông góc tại A.');const c=ekeDraw(b,a,b,130*S);await say('Kẻ cạnh vuông góc tại B, cùng độ dài.');seg(d,c);await say('Dùng thước thẳng nối CD, được hình chữ nhật.');return true}
+ if(name=='ehv'){const a=F(-80,90),b=F(80,90);seg(a,b);await say('Dùng thước thẳng vẽ cạnh AB.');const len=dist(P(a),P(b)),cm=num(len/50)+' cm';
+  const measure_=async(p,q,eke,text,t)=>{MEAS={p,q,eke,text,s:performance.now()};draw();await say(t)};
+  await measure_(P(a),P(b),false,'AB = '+cm,'Dùng thước đo độ dài cạnh AB: '+cm+'.');
+  await measure_(P(a),{x:P(a).x,y:P(a).y-len},true,'AC = '+cm,'Đặt êke vuông góc tại A, đo trên cạnh êke đoạn AC = AB = '+cm+'.');
+  const d=ekeDraw(a,a,b,len);await say('Kẻ cạnh AC theo cạnh êke.');
+  await measure_(P(b),{x:P(b).x,y:P(b).y-len},true,'BD = '+cm,'Đặt êke vuông góc tại B, đo đoạn BD = AB = '+cm+'.');
+  const c=ekeDraw(b,a,b,len);await say('Kẻ cạnh BD theo cạnh êke.');
+  seg(d,c);await say('Dùng thước thẳng nối CD.');right(a,d,c);right(d,c,b);for(const[u,w]of[[a,b],[b,c],[c,d],[d,a]])O.push({t:'tick',a:u,b:w,n:1});refresh();await say('Được hình vuông: bốn cạnh bằng nhau, bốn góc vuông.');return true}
+ if(name=='ecn'){const a=F(-100,80),b=F(100,80);seg(a,b);await say('Vẽ cạnh AB.');const d=ekeDraw(a,a,b,130*S);await say('Dùng êke kẻ cạnh vuông góc tại A.');const c=ekeDraw(b,a,b,130*S);await say('Kẻ cạnh vuông góc tại B, cùng độ dài.');seg(d,c);right(a,d,c);right(d,c,b);await say('Dùng thước thẳng nối CD, được hình chữ nhật.');return true}
  const line=(a,b)=>add({t:'line',a,b}),on=(a,b,t)=>addPt({on:[a,b,t]});
  const far=(i,j,ref)=>{const d=k=>{const p=inter(i,j,k);return p?dist(p,P(ref)):-1};return X(i,j,d(1)>d(0)?1:0)};
  if(name=='vg1'||name=='vg2'){const a=F(-160,50),b=F(160,50),d=line(a,b),out=name=='vg1';
   const c=out?F(0,-80):on(a,b,.5),p=on(a,b,.3);await say(out?'Cho đường thẳng AB và điểm C nằm ngoài.':'Cho điểm C trên đường thẳng AB.');
   const k=circ(c,p);await say('Vẽ đường tròn tâm C cắt đường thẳng tại D và E.');const q=far(k,d,p);
   const r=out?c:q,k1=circ(p,r);await say('Vẽ đường tròn tâm D.');const k2=circ(q,out?c:p);await say('Vẽ đường tròn tâm E cùng bán kính.');
-  const z=out?far(k1,k2,c):X(k1,k2,1);line(c,z);await say('Đường thẳng CF vuông góc với AB tại hoặc qua C.')}
+  const z=out?far(k1,k2,c):X(k1,k2,1);const ln=line(c,z);right(b,out?X(ln,d,0):c,out?c:z);await say('Đường thẳng CF vuông góc với AB tại hoặc qua C.')}
  else if(name=='ss'){const a=F(-130,70),b=F(150,70),d=line(a,b),c=F(-70,-60);await say('Cho đường thẳng AB và điểm C. Dựng hình thoi để có đường song song.');
   const k=circ(a,c);await say('Vẽ đường tròn tâm A, bán kính AC.');const p=X(k,d,1),k1=circ(c,a);await say('Vẽ đường tròn tâm C cùng bán kính.');
   const k2=circ(p,a);await say('Vẽ đường tròn tâm D cùng bán kính.');line(c,far(k1,k2,a));await say('Đường thẳng CE song song với AB.')}
@@ -279,7 +296,49 @@ async function more(name,F,X,circ,seg,say){
   for(let i=0;i<6;i++){seg(v[i],v[(i+1)%6]);await say('Nối các đỉnh liên tiếp.')}}
  else if(name=='nt'){const a=F(-90,50),b=F(100,50),c=F(-30,-90);seg(a,b);seg(b,c);seg(c,a);await say('Cho tam giác ABC.');
   const l=[];for(const[u,w]of[[a,b],[a,c]]){const k1=circ(u,w),k2=circ(w,u);await say('Vẽ hai đường tròn cùng bán kính tại hai đầu cạnh.');l.push(line(X(k1,k2,0),X(k1,k2,1)));await say('Kẻ đường trung trực của cạnh.')}
-  O[circ(X(l[0],l[1],0),a)].keep=1;await say('Giao hai đường trung trực là tâm đường tròn ngoại tiếp.')}
+  Object.assign(O[circ(X(l[0],l[1],0),a)],{keep:1,red:1});draw();await say('Giao hai đường trung trực là tâm đường tròn ngoại tiếp.')}
+ else if(name=='vox'){const o=F(-110,20),x=F(130,20);O[o].name='O';O[x].helper=1;O[x].name='';refresh();await say('Lấy điểm O làm gốc của tia.');
+  add({t:'line',a:o,b:x,ray:1,stop:1});await say('Đặt thước qua O, đặt bút tại O rồi kẻ về một phía.');
+  O.push({t:'txt',x:P(x).x-10,y:P(x).y-18,s:'x'});refresh();await say('Ghi chữ x ở phía kéo dài, được tia Ox.')}
+ else if(name=='vdt'||name=='vtia'||name=='vdth'){const a=F(-110,20),b=F(90,-30);await say('Lấy hai điểm A và B.');
+  if(name=='vdt'){seg(a,b);await say('Đặt mép thước qua A và B, nối từ A đến B được đoạn thẳng AB.')}
+  else if(name=='vtia'){add({t:'line',a,b,ray:1});await say('Vẽ từ gốc A, đi qua B và kéo dài về một phía được tia AB.')}
+  else{add({t:'line',a,b});await say('Kẻ qua A, B và kéo dài về hai phía được đường thẳng AB.')}}
+ else if(['trt','dcao','pgd','ttr'].includes(name)){const v=[F(-30,-120),F(-150,90),F(130,90)];for(let i=0;i<3;i++)seg(v[i],v[(i+1)%3]);await say('Cho tam giác ABC.');
+  const cuts=[],last=()=>O.length-1,tri=i=>[v[i],v[(i+1)%3],v[(i+2)%3]];
+  for(let i=0;i<3;i++){const[a,b,c]=tri(i);
+   if(name=='trt'){const m=midT(b,c,i+1);await say('Lấy trung điểm một cạnh.');seg(a,m);cuts.push(last());await say('Nối đỉnh đối diện với trung điểm: đường trung tuyến.')}
+   else if(name=='dcao'){ekeDraw(a,b,c,0);cuts.push(last());await say('Dùng êke kẻ đường cao từ một đỉnh xuống cạnh đối diện.')}
+   else if(name=='pgd'){const side=O.findIndex(o=>o.t=='seg'&&[o.a,o.b].includes(b)&&[o.a,o.b].includes(c)),h=addPt({bis:[b,a,c]});O[h].helper=1;O[h].name='';O.push({t:'seg',a,b:h,helper:1});const m=X(last(),side,0);seg(a,m);cuts.push(last());add({t:'ang',a:b,v:a,b:m,s:i+1});O.push({t:'ang',a:m,v:a,b:c,s:i+1});await say('Kẻ đường phân giác của một góc.')}
+   else{const m=midT(b,c,i+1);await say('Lấy trung điểm một cạnh.');const q=ekeDraw(m,b,c,110*S);await say('Dùng êke kẻ đường vuông góc tại trung điểm.');add({t:'line',a:m,b:q});cuts.push(last());await say('Kéo dài được đường trung trực.')}}
+  const g_=X(cuts[0],cuts[1],0);
+  if(name=='ttr'){Object.assign(O[circ(g_,v[0])],{keep:1,red:1})}
+  await say({trt:'Ba đường trung tuyến đồng quy tại trọng tâm ',dcao:'Ba đường cao đồng quy tại trực tâm ',pgd:'Ba đường phân giác đồng quy tại điểm ',ttr:'Ba đường trung trực đồng quy tại điểm '}[name]+O[g_].name+(name=='ttr'?', tâm đường tròn ngoại tiếp.':name=='pgd'?', cách đều ba cạnh.':'.'))}
+ else if(['c3','c4','cc','non','nc','tru','cau'].includes(name)){
+  const named=(x,y,n)=>{const i=F(x,y);O[i].name=n;refresh();return i},hp=(x,y)=>{const i=named(x,y,'');O[i].helper=1;return i};
+  const edge=async(a,b,dash,t)=>{add({t:'seg',a,b,dash});await say(t+(dash?' Nét đứt là nét khuất.':''))};
+  const arc=async(c,rx,ry,a0,a1,dash,t)=>{add({t:'arc',c,rx:rx*S,ry:ry*S,a0,a1,dash,note:t});await say(t+(dash?' Nét đứt là nét khuất.':''))};
+  const PI=Math.PI,base=async(c,rx,ry)=>{await arc(c,rx,ry,0,PI,false,'Vẽ nửa trước của đáy dưới.');await arc(c,rx,ry,PI,2*PI,true,'Vẽ nửa sau của đáy dưới.')};
+  if(name=='c3'){const a=F(-120,60),b=F(-5,115),c=F(120,50),sS=named(0,-130,'S');await edge(a,b,false,'Vẽ đáy tam giác.');await edge(b,c,false,'Vẽ đáy tam giác.');await edge(a,c,true,'Vẽ đáy tam giác.');for(const v of[a,b,c])await edge(sS,v,false,'Nối đỉnh S với đỉnh đáy.')}
+  else if(name=='c4'||name=='cc'){const q=[[-140,100],[60,100],[130,45],[-70,45]],cut=name=='cc';const lo=q.map(([x,y])=>F(x,y));
+   const top=cut?q.map(([x,y])=>F(-5+(x+5)*.5,-150+(y+150)*.5)):null,ap=cut?null:named(-5,-135,'S');
+   for(let i=0;i<4;i++)await edge(lo[i],lo[(i+1)%4],i==2||i==3,'Vẽ đáy tứ giác.');
+   for(let i=0;i<4;i++)await edge(lo[i],cut?top[i]:ap,i==3,'Vẽ cạnh bên.');
+   if(cut)for(let i=0;i<4;i++)await edge(top[i],top[(i+1)%4],false,'Vẽ đáy trên.')}
+  else if(name=='non'){const o=named(0,80,'O'),ap=named(0,-130,'S'),l=hp(-120,80),r=hp(120,80);await base(o,120,34);await edge(ap,l,false,'Vẽ đường sinh.');await edge(ap,r,false,'Vẽ đường sinh.');await edge(ap,o,true,'Vẽ đường cao SO.');await edge(o,r,true,'Vẽ bán kính đáy.')}
+  else if(name=='nc'||name=='tru'){const cut=name=='nc',R=cut?120:95,t=cut?60:95,ry=cut?34:30;const o=named(0,90,'O'),u=named(0,-90,'I'),l=hp(-R,90),r=hp(R,90),l2=hp(-t,-90),r2=hp(t,-90);
+   await base(o,R,ry);await arc(u,t,ry*t/R,0,2*PI,false,'Vẽ đáy trên.');await edge(l,l2,false,'Vẽ đường sinh.');await edge(r,r2,false,'Vẽ đường sinh.');await edge(o,u,true,'Vẽ trục OI.');await edge(o,r,true,'Vẽ bán kính đáy.')}
+  else{const o=named(0,0,'O'),r=hp(125,0);add({t:'circ',c:o,p:o,q:r,keep:1,solid:1});await say('Đặt compa tại O, quay một vòng được đường tròn lớn.');await arc(o,125,38,0,PI,false,'Vẽ nửa trước đường xích đạo.');await arc(o,125,38,PI,2*PI,true,'Vẽ nửa sau đường xích đạo.');await edge(o,r,true,'Vẽ bán kính của hình cầu.')}}
+ else if(name=='noit'){const v=[F(-30,-120),F(-150,90),F(130,90)];for(let i=0;i<3;i++)seg(v[i],v[(i+1)%3]);await say('Cho tam giác ABC.');const cuts=[];
+  const hide=i=>{O[i].helper=1;O[i].name='';refresh();return i},arc=(c,q,note)=>add({t:'circ',c,p:c,q,note});
+  for(const[a,b,c]of[[v[0],v[1],v[2]],[v[1],v[2],v[0]]]){const nm=O[a].name,at=u=>hide(addPt({on:[a,u,60*S/dist(P(a),P(u))]})),p1=at(b),p2=at(c),side=O.findIndex(o=>o.t=='seg'&&[o.a,o.b].includes(b)&&[o.a,o.b].includes(c));
+   const k=arc(a,p1,'Vẽ cung tròn tâm '+nm+' cắt hai cạnh của góc');await say('Vẽ tia phân giác góc '+nm+': vẽ cung tròn tâm '+nm+' cắt hai cạnh.');
+   const k1=add({t:'circ',c:p1,p:a,q:p1,note:'Vẽ cung thứ nhất'});await say('Vẽ cung tâm tại giao điểm trên cạnh thứ nhất.');const k2=add({t:'circ',c:p2,p:a,q:p1,note:'Vẽ cung thứ hai cùng bán kính'});await say('Giữ khẩu độ, vẽ cung tâm tại giao điểm trên cạnh thứ hai.');
+   const far=j=>{const q=inter(k1,k2,j);return q?dist(q,P(a)):0},z=hide(X(k1,k2,far(1)>far(0)?1:0));O.push({t:'line',a,b:z,ray:1,helper:1});const m=X(O.length-1,side,0);seg(a,m);cuts.push(O.length-1);await say('Đặt thước, kẻ tia phân giác từ '+nm+' qua giao điểm hai cung.');
+   add({t:'ang',a:b,v:a,b:m,s:cuts.length});O.push({t:'ang',a:m,v:a,b:c,s:cuts.length});await say('Đánh dấu hai góc bằng nhau.')}
+  const I=X(cuts[0],cuts[1],0);await say('Hai đường phân giác cắt nhau tại '+O[I].name+', tâm đường tròn nội tiếp.');
+  const H=ekeDraw(I,v[1],v[2],0);await say('Dùng êke hạ đường vuông góc từ tâm xuống cạnh BC để lấy bán kính.');
+  Object.assign(O[circ(I,H)],{keep:1,red:1});draw();await say('Đặt compa tại tâm, vẽ đường tròn tiếp xúc ba cạnh: đường tròn nội tiếp.')}
  else if(name=='tgc'){const m=F(-90,-140),n=F(90,-140);seg(m,n);const a=F(-80,80),b=F(80,80);seg(a,b);await say('Cho cạnh đáy CD và độ dài cạnh bên AB.');
   const k1=add({t:'circ',c:a,p:m,q:n});await say('Mở compa bằng AB, vẽ cung tâm C.');const k2=add({t:'circ',c:b,p:m,q:n});await say('Giữ nguyên khẩu độ, vẽ cung tâm D.');
   const z=X(k1,k2,1);await say('Hai cung cắt nhau tại E.');seg(a,z);await say('Nối CE.');seg(b,z);await say('Nối DE.');
@@ -290,7 +349,7 @@ async function more(name,F,X,circ,seg,say){
   const l=line(a,X(k1,k2,1));await say('Kẻ đường vuông góc với AB tại A.');
   const h=sq?circ(a,b):add({t:'circ',c:a,p:m,q:n});await say('Đo chiều cao trên đường vuông góc.');const d=X(h,l,1);
   const k3=add({t:'circ',c:d,p:a,q:b});await say('Vẽ cung tâm đỉnh trên, bán kính AB.');const k4=add({t:'circ',c:b,p:a,q:d});await say('Vẽ cung tâm B, bán kính bằng chiều cao.');
-  const c=far(k3,k4,a);for(const[u,w]of[[a,d],[d,c],[c,b]]){seg(u,w);await say('Nối các cạnh.')}}
+  const c=far(k3,k4,a);for(const[u,w]of[[a,d],[d,c],[c,b]]){seg(u,w);await say('Nối các cạnh.')}right(b,a,d);right(a,d,c);right(d,c,b);right(c,b,a);draw()}
  else if(name=='thoi'||name=='bh'){const th=name=='thoi',a=F(-110,70),b=F(60,70),r=F(th?-40:-60,-40);seg(a,b);
   let d=r;if(th){const k=circ(a,b);await say('Vẽ đường tròn tâm A, bán kính AB.');const l=add({t:'line',a,b:r});await say('Kẻ tia từ A, cắt đường tròn.');d=X(k,l,1)}
   seg(a,d);await say('Có hai cạnh kề chung đỉnh A.');
@@ -419,7 +478,7 @@ gr.onchange=()=>{const v=gr.value;gr.value='';token++;
  else if(v){save();if(v=='ax'){if(axes())axes().hide=!axes().hide;else needAxes()}else{const a=needAxes();a.u=Math.max(2.5,Math.min(150,a.u*(v=='in'?1.25:.8)))}solve();refresh()}};
 $('tools').append(gr);
 const nav=document.createElement('nav');nav.append($('tools'),$('demo').parentNode);$('c').parentNode.prepend(nav);
-for(const[title,keys]of[['Thước thẳng…',['seg','line','segl']],['Compa…',['circ','rad','crad']],['Đo đạc…',['md','ma','area','peri']],['Xóa…',['del']]]){const s=document.createElement('select'),btns=keys.map(k=>[...$('tools').children].find(b=>b.dataset.k==k));
+for(const[title,keys]of[['Thước thẳng…',['seg','line','ray','segl']],['Compa…',['circ','rad','crad']],['Đo đạc…',['md','ma','area','peri']],['Xóa…',['del']]]){const s=document.createElement('select'),btns=keys.map(k=>[...$('tools').children].find(b=>b.dataset.k==k));
  s.innerHTML=`<option value="">${title}</option>`+keys.map(k=>`<option value="${k}">${k=='del'?'Xóa từng đối tượng':TOOLS[k][0]}</option>`).join('')+(keys[0]=='del'?'<option value="all">Xóa hết</option>':'');
  s.onchange=()=>{const v=s.value;token++;if(v=='all'){$('clear').onclick();setTool(tool)}else if(v)setTool(v)};
  $('tools').insertBefore(s,btns[0]);btns.forEach(b=>b.remove());lists.push([s,keys])}
@@ -488,7 +547,7 @@ document.onkeydown=e=>{if(e.key=='Escape')setTool('none')};
  const MENU=[['Tệp',()=>[['Trang mới',newPage],['Lưu trang đang vẽ',savePage],['Mở trang đã lưu',openList],['Chọn thư mục lưu',pickDir],['Mở từ thư mục lưu',openDir],['Mở tệp từ máy',fromFile],['Xuất hình PNG (có lưới)',out(true)],['Xuất hình PNG (không lưới)',out(false)]]],
   ['Hiệu chỉnh',()=>[['Hoàn tác',()=>$('undo').onclick()],T('drag'),T('move'),T('hide'),['Hiện tất cả đối tượng',()=>{save();O.forEach(o=>delete o.hid);draw()}],T('ren'),T('del'),['Bỏ chọn công cụ (Esc)',()=>setTool('none')],['Xóa hết',()=>$('clear').onclick()]]],
   ['Hiển thị',()=>[[($('noaux').checked?'✓ ':'')+'Ẩn đường tròn dựng',()=>{$('noaux').checked=!$('noaux').checked;draw()}],[noDeg?'Hiện số đo góc':'Ẩn số đo góc',()=>{mk.value='hd';mk.onchange()}],['Ẩn/hiện các bước dựng',()=>$('wide').onclick({target:$('wide')})],['Màu và kích thước nét, điểm…',styleBox],T('dash'),...[14,18,22,26,32].map(n=>[(+$('fs').value==n?'✓ ':'')+'Cỡ chữ điểm '+n,()=>{$('fs').value=n;draw()}])]],
-  ['Dựng hình',()=>[T('pt'),T('seg'),T('line'),T('segl'),T('circ'),T('rad'),T('crad'),T('half'),T('mid'),T('bis'),T('eke'),['Thước đo góc…',()=>ask('Nhập số đo góc từ 1 đến 180','60',t=>{const d=+t.replace(',','.').replace('°','');if(!(d>=1&&d<=180))throw 1;$('deg').value=d;T('goc')[1]()})],T('txt')]],
+  ['Dựng hình',()=>[T('pt'),T('seg'),T('line'),T('ray'),T('segl'),T('circ'),T('rad'),T('crad'),T('half'),T('mid'),T('bis'),T('eke'),['Thước đo góc…',()=>ask('Nhập số đo góc từ 1 đến 180','60',t=>{const d=+t.replace(',','.').replace('°','');if(!(d>=1&&d<=180))throw 1;$('deg').value=d;T('goc')[1]()})],T('txt')]],
   ['Đánh dấu',()=>['mark','mark2','mark3','eq1','eq2','eq3'].map(T)],
   ['Phép đo',()=>[T('md'),T('ma'),T('area'),T('peri')]],
   ['Đồ thị',()=>[G('Vẽ điểm biết tọa độ','pt'),G('Vẽ hàm số','fn'),G('Tìm giao điểm hai đồ thị','gd'),G('Sao chép công thức cho Word','cp'),G('Hệ trục thu gọn (nhập giới hạn)…','lim'),G('Bỏ giới hạn trục','nolim'),G('Hiện/ẩn hệ trục Oxy','ax'),G('Phóng to đơn vị','in'),G('Thu nhỏ đơn vị','out')]],
